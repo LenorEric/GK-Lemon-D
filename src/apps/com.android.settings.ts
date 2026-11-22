@@ -25,31 +25,31 @@ export default defineGkdApp({
           name: '选中无障碍功能启动手势',
           matches: [
             '[vid="action_bar_title_expand"][text$="”快捷方式"]',
-            '@CheckBox[id="android:id/checkbox"][checked=false] + [text="无障碍功能启动手势"][id="android:id/title"]',
-          ],
-        },
-        {
-          key: 3,
-          name: '选中无障碍功能启动手势后返回',
-          action: 'back',
-          matches: [
-            '[vid="action_bar_title_expand"][text$="”快捷方式"]',
-            '@CheckBox[id="android:id/checkbox"][checked=true] + [text="无障碍功能启动手势"][id="android:id/title"]',
-          ],
-        },
-        {
-          key: 4,
-          name: '快捷方式开启时开启服务',
-          matches: [
-            'Switch[vid="switchWidget"][desc="快捷方式设置"][checked=true]',
-            'Switch[desc^="使用“"] >2 Switch[id="android:id/switch_widget"][checked=false][clickable=true]',
+            '@CheckBox[id="android:id/checkbox"][checked=false] - [text="无障碍功能启动手势"][id="android:id/title"]',
           ],
         },
         {
           key: 2,
+          name: '选中无障碍功能启动手势后返回',
+          action: 'back',
+          matches: [
+            '[vid="action_bar_title_expand"][text$="”快捷方式"]',
+            '@CheckBox[id="android:id/checkbox"][checked=true] - [text="无障碍功能启动手势"][id="android:id/title"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '快捷方式开启时开启服务',
+          matches: [
+            'Switch[vid="switchWidget"][desc="快捷方式设置"][checked=true]',
+            'Switch[id="android:id/switch_widget"][checked=false][clickable=true]',
+          ],
+        },
+        {
+          key: 4,
           name: '服务已开启时关闭快捷方式',
           matches: [
-            'Switch[desc^="使用“"] >2 Switch[id="android:id/switch_widget"][checked=true]',
+            'Switch[id="android:id/switch_widget"][checked=true]',
             'Switch[vid="switchWidget"][desc="快捷方式设置"][checked=true][clickable=true]',
           ],
         },
